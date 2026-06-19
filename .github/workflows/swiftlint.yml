@@ -12,6 +12,6 @@ jobs:
     container:
       image: norionomura/swiftlint:swift-6.2.0
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: SwiftLint
         run: swiftlint lint --strict --reporter github-actions-logging
