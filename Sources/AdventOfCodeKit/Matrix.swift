@@ -1,9 +1,9 @@
 public struct Matrix<T>: CustomDebugStringConvertible {
     @usableFromInline
-    private(set) var _rows: [[T]]
+    var _rows: [[T]]
 
     @usableFromInline
-    private(set) var _columns: [[T]]
+    var _columns: [[T]]
 
     public init(_ xs: [[T]]) {
         _rows = xs
@@ -77,8 +77,9 @@ public struct Matrix<T>: CustomDebugStringConvertible {
         if rows.indices.contains(y) {
             let row = rows[y]
             if row.indices.contains(x) {
-                _rows[y][x] = value(_rows[y][x])
-                _columns[x][y] = value(_columns[x][y])
+                let newValue = value(_rows[y][x])
+                _rows[y][x] = newValue
+                _columns[x][y] = newValue
             }
         }
     }
@@ -226,18 +227,23 @@ extension Matrix where T: RawRepresentable, T.RawValue == Character {
 }
 
 extension Matrix: Equatable where T: Equatable {
+    @inlinable
     public mutating func floodFill(from point: Point, newValue: T) {
-        guard let oldValue = at(point: point) else { return }
-        guard oldValue != newValue else { return }
+        guard let oldValue = at(point: point), oldValue != newValue else { return }
 
-        func fill(from point: Point, oldValue: T, newValue: T) {
-            set(value: newValue, point: point)
-            let neighbors = point.adjacent
-            for neighbor in neighbors where at(point: neighbor) == oldValue {
-                fill(from: neighbor, oldValue: oldValue, newValue: newValue)
+        set(value: newValue, point: point)
+        var stack = [point]
+        while let current = stack.popLast() {
+            for dy in -1...1 {
+                for dx in -1...1 where dx != 0 || dy != 0 {
+                    let neighbor = Point(x: current.x + dx, y: current.y + dy)
+                    if at(point: neighbor) == oldValue {
+                        set(value: newValue, point: neighbor)
+                        stack.append(neighbor)
+                    }
+                }
             }
         }
-        fill(from: point, oldValue: oldValue, newValue: newValue)
     }
 }
 extension Matrix: Hashable where T: Hashable {}
