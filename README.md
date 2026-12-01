@@ -1,3 +1,3 @@
-# Advent of Code 2024
+# Advent of Code
 
-This year's solutions in Swift!
+AoC solutions from 2024-2026, in Swift
