@@ -1,4 +1,5 @@
 import AdventOfCodeKit
+import Foundation
 
 public struct Day1 {
     public static let sample = """

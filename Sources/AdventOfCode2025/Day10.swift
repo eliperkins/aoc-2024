@@ -1,4 +1,5 @@
 import AdventOfCodeKit
+import Algorithms
 
 public struct Day10: Sendable {
   public static let sample = """

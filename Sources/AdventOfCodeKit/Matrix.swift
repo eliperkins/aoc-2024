@@ -1,3 +1,5 @@
+import Foundation
+
 public struct Matrix<T>: CustomDebugStringConvertible {
     @usableFromInline
     var _rows: [[T]]

@@ -1,5 +1,7 @@
 import AdventOfCodeKit
+import Algorithms
 import Collections
+import Foundation
 
 public struct Day2 {
     public static let sample = SolutionInput.sample(
