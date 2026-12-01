@@ -1,4 +1,5 @@
 import AdventOfCode2024
+import AdventOfCodeKit
 import Testing
 
 @Suite("Day 2") struct Day2Tests {
@@ -6,7 +7,7 @@ import Testing
         "Part 1",
         arguments: [
             Solution(input: Day2.sample, output: 2),
-            Solution(input: Day2.solution, output: 402),
+            Solution(input: .solution(try Input.day(2)), output: 402),
         ]
     )
     func part1(_ solution: Solution) throws {
@@ -20,7 +21,7 @@ import Testing
     }
 
     @Test func part2_solution() throws {
-        let result = try Day2(input: Day2.solution).solvePart2()
+        let result = try Day2(input: .solution(Input.day(2))).solvePart2()
         #expect(result == 455)
     }
 }

@@ -55,7 +55,7 @@ struct Make: AsyncParsableCommand {
             }
 
             @Test func part1_solution() async throws {
-                let result = try await Day\(options.day)().solvePart1()
+                let result = try await Day\(options.day)(input: Input.day(\(options.day))).solvePart1()
                 #expect(result == 1)
             }
 
@@ -65,7 +65,7 @@ struct Make: AsyncParsableCommand {
             }
 
             @Test func part2_solution() async throws {
-                let result = try await Day\(options.day)().solvePart2()
+                let result = try await Day\(options.day)(input: Input.day(\(options.day))).solvePart2()
                 #expect(result == 1)
             }
         }

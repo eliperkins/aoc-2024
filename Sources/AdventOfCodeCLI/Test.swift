@@ -12,7 +12,7 @@ struct Test: AsyncParsableCommand {
         let task = Process()
         task.executableURL = URL(string: "/usr/bin/env")!
         task.arguments = [
-            "swift", "test", "-c", "release", "--filter", "AdventOfCode2024Tests.Day\(options.day)",
+            "swift", "test", "-c", "release", "--filter", "AdventOfCode\(options.year)Tests.Day\(options.day)Tests",
         ]
         try task.run()
         task.waitUntilExit()

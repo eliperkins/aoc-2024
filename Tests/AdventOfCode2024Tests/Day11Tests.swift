@@ -21,13 +21,13 @@ import Testing
     }
 
     @Test func part1_solution() async throws {
-        var day = Day11()
+        var day = try Day11(input: Input.day(11))
         let result = try await day.solvePart1()
         #expect(result == 233875)
     }
 
     @Test func part2_solution() async throws {
-        var day = Day11()
+        var day = try Day11(input: Input.day(11))
         let result = try await day.solvePart2()
         #expect(result == 277_444_936_413_293)
     }

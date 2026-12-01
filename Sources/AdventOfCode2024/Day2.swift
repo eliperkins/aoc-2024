@@ -14,10 +14,6 @@ public struct Day2 {
         1 3 6 7 9
         """)
 
-    public static let solution = SolutionInput.solution(
-        try! Input.day(2)  // swiftlint:disable:this force_try
-    )
-
     public let input: String
 
     let levels: [[Int]]

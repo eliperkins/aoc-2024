@@ -8,7 +8,7 @@ import Testing
     }
 
     @Test func part1_solution() throws {
-        let result = try Day4().solvePart1()
+        let result = try Day4(input: Input.day(4)).solvePart1()
         #expect(result == 2613)
     }
 
@@ -18,7 +18,7 @@ import Testing
     }
 
     @Test func part2_solution() throws {
-        let result = try Day4().solvePart2()
+        let result = try Day4(input: Input.day(4)).solvePart2()
         #expect(result == 1905)
     }
 }

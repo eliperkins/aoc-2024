@@ -8,7 +8,7 @@ import Testing
   }
 
   @Test func part1_solution() async throws {
-    let result = try await Day11().solvePart1()
+    let result = try await Day11(input: Input.day(11)).solvePart1()
     #expect(result == 683)
   }
 
@@ -18,7 +18,7 @@ import Testing
   }
 
   @Test(.disabled("Unimplemented")) func part2_solution() async throws {
-    let result = try await Day11().solvePart2()
+    let result = try await Day11(input: Input.day(11)).solvePart2()
     #expect(result == 1)
   }
 }

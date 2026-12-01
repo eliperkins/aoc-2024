@@ -8,7 +8,7 @@ import Testing
   }
 
   @Test func part1_solution() async throws {
-    let result = try await Day2().solvePart1()
+    let result = try await Day2(input: Input.day(2)).solvePart1()
     #expect(result == 35_367_539_282)
   }
 
@@ -18,7 +18,7 @@ import Testing
   }
 
   @Test func part2_solution() async throws {
-    let result = try await Day2().solvePart2()
+    let result = try await Day2(input: Input.day(2)).solvePart2()
     #expect(result == 45_814_076_230)
   }
 }

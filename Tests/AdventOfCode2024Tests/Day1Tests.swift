@@ -8,7 +8,7 @@ import Testing
     }
 
     @Test func part1_solution() throws {
-        let result = try Day1().solvePart1()
+        let result = try Day1(input: Input.day(1)).solvePart1()
         #expect(result == 2_166_959)
     }
 
@@ -18,7 +18,7 @@ import Testing
     }
 
     @Test func part2_solution() throws {
-        let result = try Day1().solvePart2()
+        let result = try Day1(input: Input.day(1)).solvePart2()
         #expect(result == 23_741_109)
     }
 }

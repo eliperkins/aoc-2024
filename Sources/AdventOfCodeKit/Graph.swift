@@ -1,7 +1,7 @@
 import Collections
 import DequeModule
 
-public struct Graph<T>: @unchecked Sendable where T: Identifiable, T: Hashable {
+public struct Graph<T> where T: Identifiable, T: Hashable {
     private let storage: [T.ID: T]
     private let map: [T.ID: [T.ID]]
 
@@ -240,3 +240,5 @@ public struct Graph<T>: @unchecked Sendable where T: Identifiable, T: Hashable {
         return Set(acc)
     }
 }
+
+extension Graph: Sendable where T: Sendable, T.ID: Sendable {}
