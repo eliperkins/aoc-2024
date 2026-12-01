@@ -26,6 +26,14 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-spm-
 
+      - name: Restore inputs cache
+        uses: actions/cache@v6
+        with:
+          path: Sources/AdventOfCode*/Inputs
+          key: aoc-inputs-${{ github.run_id }}
+          restore-keys: aoc-inputs-
+          enableCrossOsArchive: true
+
       - name: Download inputs
         run: ./Scripts/download.sh
 
@@ -48,6 +56,14 @@ jobs:
           key: ${{ runner.os }}-spm-${{ hashFiles('Package.resolved') }}
           restore-keys: |
             ${{ runner.os }}-spm-
+
+      - name: Restore inputs cache
+        uses: actions/cache@v6
+        with:
+          path: Sources/AdventOfCode*/Inputs
+          key: aoc-inputs-${{ github.run_id }}
+          restore-keys: aoc-inputs-
+          enableCrossOsArchive: true
 
       - name: Download inputs
         run: ./Scripts/download.sh
