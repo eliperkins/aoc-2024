@@ -19,9 +19,9 @@ public struct Point: Hashable, Sendable {
     public static let zero = Point(x: 0, y: 0)
 
     @inlinable
-    @inline(__always)
-    public var adjacent: Set<Point> {
-        [
+    @inline(always)
+    public var adjacent: Neighbors<8> {
+        Neighbors([
             Point(x: x + 1, y: y),
             Point(x: x + 1, y: y + 1),
             Point(x: x + 1, y: y - 1),
@@ -30,33 +30,33 @@ public struct Point: Hashable, Sendable {
             Point(x: x - 1, y: y - 1),
             Point(x: x, y: y + 1),
             Point(x: x, y: y - 1),
-        ]
+        ])
     }
 
     @inlinable
-    @inline(__always)
-    public var cardinalAdjacent: Set<Point> {
-        [
+    @inline(always)
+    public var cardinalAdjacent: Neighbors<4> {
+        Neighbors([
             north,
             east,
             south,
             west,
-        ]
+        ])
     }
 
     @inlinable
-    @inline(__always)
-    public var corners: Set<Point> {
-        [
+    @inline(always)
+    public var corners: Neighbors<4> {
+        Neighbors([
             Point(x: x + 1, y: y + 1),
             Point(x: x + 1, y: y - 1),
             Point(x: x - 1, y: y + 1),
             Point(x: x - 1, y: y - 1),
-        ]
+        ])
     }
 
     @inlinable
-    @inline(__always)
+    @inline(always)
     public func lines(ofLength length: Int) -> [[Point]] {
         let traversalRange = 0..<length
         return [
@@ -68,7 +68,7 @@ public struct Point: Hashable, Sendable {
     }
 
     @inlinable
-    @inline(__always)
+    @inline(always)
     public func diagonals(ofLength length: Int) -> [[Point]] {
         let traversalRange = 0..<length
         return [
@@ -80,7 +80,7 @@ public struct Point: Hashable, Sendable {
     }
 
     @inlinable
-    @inline(__always)
+    @inline(always)
     public func centeredDiagonals(ofLength length: Int) -> [[Point]] {
         let traversalRange = stride(from: -length, through: length, by: 1)
         return [
@@ -92,7 +92,7 @@ public struct Point: Hashable, Sendable {
     }
 
     @inlinable
-    @inline(__always)
+    @inline(always)
     public func manhattanDistance(to point: Point) -> Int {
         let x = abs(x - point.x)
         let y = abs(y - point.y)
@@ -100,49 +100,49 @@ public struct Point: Hashable, Sendable {
     }
 
     @inlinable
-    @inline(__always)
+    @inline(always)
     public var north: Point {
         Point(x: self.x, y: self.y - 1)
     }
 
     @inlinable
-    @inline(__always)
+    @inline(always)
     public var south: Point {
         Point(x: self.x, y: self.y + 1)
     }
 
     @inlinable
-    @inline(__always)
+    @inline(always)
     public var east: Point {
         Point(x: self.x + 1, y: self.y)
     }
 
     @inlinable
-    @inline(__always)
+    @inline(always)
     public var west: Point {
         Point(x: self.x - 1, y: self.y)
     }
 
     @inlinable
-    @inline(__always)
+    @inline(always)
     public var northEast: Point {
         Point(x: self.x + 1, y: self.y - 1)
     }
 
     @inlinable
-    @inline(__always)
+    @inline(always)
     public var southEast: Point {
         Point(x: self.x + 1, y: self.y + 1)
     }
 
     @inlinable
-    @inline(__always)
+    @inline(always)
     public var southWest: Point {
         Point(x: self.x - 1, y: self.y + 1)
     }
 
     @inlinable
-    @inline(__always)
+    @inline(always)
     public var northWest: Point {
         Point(x: self.x - 1, y: self.y - 1)
     }
