@@ -57,7 +57,12 @@ var targets: [Target] =
                 .product(name: "Collections", package: "swift-collections"),
                 .product(name: "DequeModule", package: "swift-collections"),
             ],
-            swiftSettings: swiftSettings
+            swiftSettings: swiftSettings + [
+                .unsafeFlags([
+                    "-O",
+                    "-cross-module-optimization",
+                ])
+            ]
         ),
         .testTarget(
             name: "AdventOfCodeKitTests",

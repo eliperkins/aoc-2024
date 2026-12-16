@@ -5,10 +5,10 @@ public struct Graph<T> where T: Identifiable, T: Hashable {
     private let storage: [T.ID: T]
     private let map: [T.ID: [T.ID]]
 
-    public init(
-        items: [T],
+    public init<C: Collection>(
+        items: C,
         map: [T.ID: [T.ID]]
-    ) {
+    ) where C.Element == T {
         self.storage = Dictionary(uniqueKeysWithValues: zip(items.map(\.id), items))
         self.map = map
     }
@@ -157,6 +157,121 @@ public struct Graph<T> where T: Identifiable, T: Hashable {
             self.destination = destination
             self.path = path
         }
+    }
+
+    private func storageElementsEnumerated() -> [EnumeratedSequence<Dictionary<T.ID, T>.Keys>.Element] {
+        Array(storage.keys.enumerated())
+    }
+
+    private func storageElementsEnumerated() -> [EnumeratedSequence<Dictionary<T.ID, T>.Keys>.Element]
+    where T.ID: Comparable {
+        Array(storage.keys.sorted().enumerated())
+    }
+
+    public func fastFloydWarshall() -> (
+        vertices: [EnumeratedSequence<Dictionary<T.ID, T>.Keys>.Element],
+        dist: Matrix<Int>,
+        eccentricity: [Int],
+        radius: Int,
+        diameter: Int,
+        center: T.ID
+    ) {
+        let vertices = storageElementsEnumerated()
+        let offsets = Dictionary(uniqueKeysWithValues: vertices.map { ($0.element, $0.offset) })
+        let n = vertices.count
+
+        var dist = [Int](repeating: Int.max, count: n * n)
+        func index(x: Int, y: Int) -> Int {
+            y * n + x
+        }
+
+        for u in vertices {
+            let vs = map[u.element, default: []]
+            for v in vs {
+                dist[index(x: u.offset, y: offsets[v, default: u.offset])] = 1
+            }
+        }
+        for v in vertices {
+            dist[index(x: v.offset, y: v.offset)] = 0
+        }
+
+        for k in vertices.indices {
+            for i in vertices.indices {
+                for j in vertices.indices {
+                    let distIK = dist[index(x: i, y: k)]
+                    let distKJ = dist[index(x: k, y: j)]
+                    if distIK != .max, distKJ != .max,
+                        dist[index(x: i, y: j)] > distIK + distKJ
+                    {
+                        dist[index(x: i, y: j)] = distIK + distKJ
+                    }
+                }
+            }
+        }
+
+        var eccentricity = [Int](repeating: 0, count: n)
+        for i in vertices {
+            for j in vertices {
+                eccentricity[i.offset] = max(
+                    eccentricity[i.offset],
+                    dist[index(x: i.offset, y: j.offset)]
+                )
+            }
+        }
+
+        let radius = eccentricity.min() ?? 0
+        let diameter = eccentricity.max() ?? 0
+        let centerIndex = eccentricity.firstIndex(of: radius) ?? 0
+        let center = vertices[centerIndex].element
+        let distMatrix = Matrix((0..<n).map { Array(dist[($0 * n)..<(($0 + 1) * n)]) })
+        return (vertices, distMatrix, eccentricity, radius, diameter, center)
+    }
+
+    public func breadthFirstEccentricity() -> (
+        vertices: [T.ID],
+        eccentricity: [Int],
+        radius: Int,
+        diameter: Int,
+        center: T.ID
+    ) {
+        let xs = storageElementsEnumerated()
+        let vertices = xs.map { $0.element }
+        let offsets = Dictionary(uniqueKeysWithValues: xs.map { ($0.element, $0.offset) })
+        let adjacency = vertices.map { id in
+            map[id, default: []].compactMap { offsets[$0] }
+        }
+
+        var eccentricity = [Int](repeating: 0, count: vertices.count)
+        var dist = [Int](repeating: -1, count: vertices.count)
+        var queue = [Int]()
+        queue.reserveCapacity(vertices.count)
+
+        for source in vertices.indices {
+            for index in dist.indices {
+                dist[index] = -1
+            }
+            queue.removeAll(keepingCapacity: true)
+
+            dist[source] = 0
+            queue.append(source)
+            var head = 0
+            while head < queue.count {
+                let current = queue[head]
+                head += 1
+                for neighbor in adjacency[current] where dist[neighbor] == -1 {
+                    dist[neighbor] = dist[current] + 1
+                    queue.append(neighbor)
+                }
+            }
+
+            eccentricity[source] = queue.count == vertices.count ? dist[queue[queue.count - 1]] : Int.max
+        }
+
+        let radius = eccentricity.min() ?? 0
+        let diameter = eccentricity.max() ?? 0
+        let centerIndex = eccentricity.firstIndex(of: radius) ?? 0
+        let center = vertices[centerIndex]
+        return (vertices, eccentricity, radius, diameter, center)
     }
 
     // swiftlint:disable:next cyclomatic_complexity function_body_length
